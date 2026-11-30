@@ -5,6 +5,7 @@ import os
 import shutil
 import struct
 import sys
+import sysconfig
 
 
 def build_libcapnp(bundle_dir, build_dir):  # noqa: C901
@@ -36,7 +37,9 @@ def build_libcapnp(bundle_dir, build_dir):  # noqa: C901
     build_arch = []
     build_flags = []
     if os.name == "nt":
-        if python_arch == 64:
+        if sysconfig.get_platform() == "win-arm64":
+            build_arch_flag = "ARM64"
+        elif python_arch == 64:
             build_arch_flag = "x64"
         elif python_arch == 32:
             build_arch_flag = "Win32"
