@@ -46,6 +46,27 @@ def test_import(foo, bar):
     assert bar.foo.name == "foo"
 
 
+@pytest.mark.parametrize("directory", ["imports with spaces", "import-é", "import-漢字"])
+@pytest.mark.parametrize("as_bytes", [False, True])
+def test_absolute_import_path(tmp_path, directory, as_bytes):
+    import_dir = tmp_path / directory
+    import_dir.mkdir()
+    (import_dir / "dependency.capnp").write_text(
+        "@0x84ed73ce30ad1d3f; struct Foo { name @0 :Text; }", encoding="utf-8"
+    )
+    schema = tmp_path / "main.capnp"
+    schema.write_text(
+        '@0x84ed73ce30ad1d3e; using Dep = import "/dependency.capnp"; struct Bar { foo @0 :Dep.Foo; }',
+        encoding="utf-8",
+    )
+    import_path = os.fsencode(import_dir) if as_bytes else str(import_dir)
+    parser = capnp.SchemaParser()
+    module = parser.load(str(schema), imports=[import_path])
+    message = module.Bar.new_message()
+    message.foo.name = "example"
+    assert message.foo.name == "example"
+
+
 def test_failed_import():
     s = capnp.SchemaParser()
     s2 = capnp.SchemaParser()
