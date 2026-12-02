@@ -13,7 +13,9 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x86_64
-          - os: ubuntu-latest
+          # On ubuntu-latest (26.04) runners, DNS resolution fails inside the
+          # 32-bit manylinux container (pip can't reach PyPI).
+          - os: ubuntu-24.04
             arch: i686
           # Native ARM runner — no QEMU, drastically faster than emulated aarch64
           - os: ubuntu-24.04-arm
@@ -31,9 +33,8 @@ jobs:
             arch: AMD64
           - os: windows-2022
             arch: x86
-          # Does not build currently
-          # - os: windows-2019
-          #   arch: ARM64
+          - os: windows-11-arm
+            arch: ARM64
 
     steps:
       - uses: actions/checkout@v5
