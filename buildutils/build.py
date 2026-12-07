@@ -54,6 +54,7 @@ def build_libcapnp(bundle_dir, build_dir):  # noqa: C901
         "-DCMAKE_POSITION_INDEPENDENT_CODE=1",
         "-DBUILD_TESTING=OFF",
         "-DBUILD_SHARED_LIBS=OFF",
+        "-DWITH_OPENSSL=OFF",  # pycapnp does not link against kj-tls.
         "-DCMAKE_INSTALL_PREFIX:PATH={}".format(build_dir),
         capnp_dir,
     ]
