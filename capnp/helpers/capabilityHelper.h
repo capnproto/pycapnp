@@ -119,7 +119,7 @@ public:
 
   void shutdownWrite();
 
-  void getsockopt(int level, int option, void* value, uint* length) override;
+  void getsockopt(int level, int option, void* value, kj::uint* length) override;
 };
 
 template <typename T>

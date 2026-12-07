@@ -202,7 +202,7 @@ void init_capnp_api() {
     import_capnp__lib__capnp();
 }
 
-void PyAsyncIoStream::getsockopt(int level, int option, void* value, uint* length) {
+void PyAsyncIoStream::getsockopt(int level, int option, void* value, kj::uint* length) {
   // Forwards to the socket under the asyncio transport, so that the RPC
   // system can size its flow-control window from SO_SNDBUF.
 #if _WIN32

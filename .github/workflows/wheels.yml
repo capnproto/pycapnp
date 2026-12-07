@@ -13,7 +13,8 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x86_64
-          - os: ubuntu-latest
+          # Docker on ubuntu-26.04 blocks socket calls in i686 containers.
+          - os: ubuntu-24.04
             arch: i686
           # Native ARM runner — no QEMU, drastically faster than emulated aarch64
           - os: ubuntu-24.04-arm
