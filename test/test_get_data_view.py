@@ -290,3 +290,57 @@ def test_data_view_releases_packed_payload():
         assert payload_ref() is None
     finally:
         td.cleanup()
+
+
+def test_data_view_from_bytes_buffer_outlives_with_block(all_types):
+    """A view taken inside from_bytes() stays valid after the 'with' block ends.
+
+    Leaving the block releases the message's export of a non-bytes buffer; the view must keep
+    its own export so that the buffer cannot be resized or freed underneath it.
+    """
+    msg = all_types.TestAllTypes.new_message()
+    msg.dataField = b"A" * 4000
+    buf = bytearray(msg.to_bytes())
+
+    with all_types.TestAllTypes.from_bytes(buf) as reader:
+        view = reader.get_data_as_view("dataField")
+
+    with pytest.raises(BufferError):
+        del buf[:]
+    assert view.tobytes() == b"A" * 4000
+
+    view.release()
+    del buf[:]  # the export is gone once the view is released
+
+
+def test_data_view_from_bytes_buffer_after_with_block(all_types):
+    msg = all_types.TestAllTypes.new_message()
+    msg.dataField = b"late"
+    buf = bytearray(msg.to_bytes())
+
+    with all_types.TestAllTypes.from_bytes(buf) as reader:
+        pass
+
+    with pytest.raises(ValueError):
+        reader.get_data_as_view("dataField")
+
+
+def test_data_view_from_bytes_mmap_outlives_with_block(all_types, tmp_path):
+    import mmap
+
+    msg = all_types.TestAllTypes.new_message()
+    msg.dataField = b"mapped"
+    path = tmp_path / "msg.bin"
+    path.write_bytes(msg.to_bytes())
+
+    with open(path, "r+b") as f:
+        mm = mmap.mmap(f.fileno(), 0)
+        with all_types.TestAllTypes.from_bytes(mm) as reader:
+            view = reader.get_data_as_view("dataField")
+        with pytest.raises(BufferError):
+            mm.close()
+        assert view.tobytes() == b"mapped"
+        view.release()
+        del view, reader
+        gc.collect()
+        mm.close()
