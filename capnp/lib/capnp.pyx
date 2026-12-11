@@ -1216,6 +1216,34 @@ cdef inline object _memoryview_borrowing(object owner, void* ptr, Py_ssize_t siz
     return PyMemoryView_FromObject(exporter)
 
 
+cdef object _pin_reader_source_buffer(object reader):
+    """Keep the caller's buffer exported while a view into a message read from it is alive.
+
+    A message read with ``from_bytes()`` from a buffer other than ``bytes`` (bytearray, mmap,
+    memoryview, ...) releases its buffer export when the ``with`` block ends, after which the
+    buffer may be resized or closed. A view borrowing that memory therefore holds its own export.
+    """
+    cdef _FlatArrayMessageReader message
+    cdef _BufferView source
+    obj = reader
+    for _ in range(1000):  # bounded: _parent is a public attribute
+        if obj is None or isinstance(obj, _MessageReader):
+            break
+        obj = getattr(obj, '_parent', None)
+    if not isinstance(obj, _FlatArrayMessageReader):
+        return None
+    message = obj
+    source = message._buffer_view
+    if source is None:
+        return None
+    if source.closed:
+        raise ValueError(
+            "cannot create a view: the message was read with from_bytes() and its "
+            "'with' block has ended"
+        )
+    return _BufferView(<object>source.view.obj)
+
+
 cdef void _data_field_ptr_reader(_DynamicStructReader self, field,
                                  void** data_ptr, size_t* data_size) except *:
     cdef C_DynamicValue.Reader val
@@ -1362,6 +1390,9 @@ cdef class _DynamicStructReader:
         cdef size_t data_size
 
         _data_field_ptr_reader(self, field, &data_ptr, &data_size)
+        source_pin = _pin_reader_source_buffer(self)
+        if source_pin is not None:
+            return _memoryview_borrowing((self, source_pin), data_ptr, <Py_ssize_t>data_size, True)
         return _memoryview_borrowing(self, data_ptr, <Py_ssize_t>data_size, True)
 
     cpdef _which_str(self):
@@ -3613,6 +3644,13 @@ class _StructModule(object):
         :param builder: If true, return a builder object.
 
         Enabling `builder` will allow you to change the contents of `buf`, so do this with care.
+
+        .. warning::
+            For buffers other than ``bytes`` (``bytearray``, ``mmap``, ``memoryview``, ...) the
+            message stops holding the buffer when the ``with`` block ends. Do not use the
+            returned reader, or any reader obtained from it, after the block. Views from
+            :meth:`_DynamicStructReader.get_data_as_view` taken inside the block keep the buffer
+            exported (so it cannot be resized or closed) until they are released.
 
         :rtype: :class:`_DynamicStructReader` or :class:`_DynamicStructBuilder`
         """
