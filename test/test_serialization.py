@@ -1,4 +1,5 @@
 import warnings
+from array import array
 from contextlib import contextmanager
 
 import gc
@@ -360,3 +361,96 @@ def test_malformed_text_field_reraise():
     except Exception:
         # Success: We caught an exception cleanly
         pass
+
+
+def test_unpacked_readers_use_buffer_byte_length(all_types):
+    class BytesWithCustomLength(bytes):
+        def __len__(self):
+            raise AssertionError("The reader should use the buffer's byte length")
+
+    schema = all_types.TestAllTypes
+    data = schema.new_message(int32Field=7).to_bytes()
+    words = array("Q")
+    words.frombytes(data)
+    exported = pickle.PickleBuffer(data)
+    try:
+        for buf in (words, exported, BytesWithCustomLength(data)):
+            with schema.from_bytes(buf) as msg:
+                assert msg.int32Field == 7
+            assert [msg.int32Field for msg in schema.read_multiple_bytes(buf)] == [7]
+    finally:
+        exported.release()
+
+
+@pytest.mark.skipif(
+    sys.version_info < (3, 12) or platform.python_implementation() == "PyPy",
+    reason="Requires Python buffer hooks and segmented serialization support.",
+)
+def test_from_segments_acquires_one_export_per_segment(all_types):
+    class Segment:
+        def __init__(self, data):
+            backing = bytearray(b"\0" + data)
+            self.buffer = memoryview(backing)[1:]
+            self.acquisitions = 0
+            self.releases = 0
+
+        def __buffer__(self, flags):
+            self.acquisitions += 1
+            return self.buffer[:]
+
+        def __release_buffer__(self, view):
+            self.releases += 1
+
+    schema = all_types.TestAllTypes
+    (data,) = schema.new_message(int32Field=7).to_segments()
+    segment = Segment(data)
+    msg = schema.from_segments([segment])
+    assert msg.int32Field == 7
+    assert segment.acquisitions == 1
+    del msg
+    assert segment.releases == 1
+
+
+@pytest.mark.skipif(
+    platform.python_implementation() == "PyPy",
+    reason="TODO: Investigate segmented serialization support on PyPy.",
+)
+def test_from_segments_unaligned_wide_item_buffer(all_types):
+    schema = all_types.TestAllTypes
+    payload = b"A" * 800
+    (seg,) = schema.new_message(int32Field=42, dataField=payload).to_segments()
+
+    backing = bytearray(len(seg) + 1)
+    backing[1:] = seg
+    mv = memoryview(backing)[1:].cast("Q")
+    reader = None
+    try:
+        reader = schema.from_segments([mv])
+        assert reader.int32Field == 42
+        assert reader.dataField == payload
+    finally:
+        reader = None
+        mv.release()
+
+
+@pytest.mark.skipif(
+    platform.python_implementation() == "PyPy",
+    reason="TODO: Investigate segmented serialization support on PyPy.",
+)
+def test_from_segments_invalid_segment_releases_acquired_buffers(all_types):
+    schema = all_types.TestAllTypes
+    (seg,) = schema.new_message(int32Field=7).to_segments()
+
+    aligned = bytearray(seg)
+    with pytest.raises(TypeError):
+        schema.from_segments([aligned, "not a buffer"])
+    # Verify the first segment's export was released cleanly.
+    aligned.append(0)
+
+    unaligned_backing = bytearray(b"\0" + seg)
+    unaligned_view = memoryview(unaligned_backing)[1:]
+    try:
+        with pytest.raises(TypeError):
+            schema.from_segments([unaligned_view, "not a buffer"])
+    finally:
+        unaligned_view.release()

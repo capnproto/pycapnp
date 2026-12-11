@@ -16,12 +16,13 @@ from capnp.includes.schema_cpp cimport (MessageReader,)
 from builtins import memoryview as BuiltinsMemoryview
 from cpython cimport array, Py_buffer, PyObject_CheckBuffer
 from cpython.buffer cimport PyBUF_SIMPLE, PyBUF_WRITABLE, PyBUF_WRITE, PyBUF_READ, PyBUF_CONTIG_RO, PyBuffer_FillInfo
+from cpython.buffer cimport PyObject_GetBuffer as _PyObject_GetBuffer_checked
 from cpython.memoryview cimport PyMemoryView_FromMemory, PyMemoryView_FromObject
-from cpython.bytes cimport PyBytes_FromStringAndSize
+from cpython.bytes cimport PyBytes_FromStringAndSize, PyBytes_GET_SIZE
 from cpython.exc cimport PyErr_Clear
 from cpython.pyport cimport PY_SSIZE_T_MAX
 from cython.operator cimport dereference as deref
-from libc.stdlib cimport malloc, free
+from libc.stdlib cimport calloc, malloc, free
 from libc.string cimport memcpy
 from libcpp.utility cimport move
 
@@ -4434,23 +4435,26 @@ cdef class _MultipleBytesMessageReader:
     cdef public object traversal_limit_in_words, nesting_limit, schema
 
     def __init__(self, buf, schema, traversal_limit_in_words=None, nesting_limit=None):
+        cdef _AlignedBuffer aligned
+        cdef _BufferView view
         self.offset = 0
         self.schema = schema
         self.traversal_limit_in_words = traversal_limit_in_words
         self.nesting_limit = nesting_limit
 
-        self.sz = len(buf)
         if isinstance(buf, bytes):
+            self.sz = PyBytes_GET_SIZE(buf)
             self.ptr = buf
             if (<uintptr_t>self.ptr) % 8 != 0:
-                aligned = _AlignedBuffer(buf)
+                aligned = _AlignedBuffer()
+                aligned.copy_from(self.ptr, self.sz)
                 self.ptr = aligned.buf
                 self._object_to_pin = aligned
             else:
                 self._object_to_pin = buf
-                self.ptr = buf
         elif PyObject_CheckBuffer(buf):
             view = _BufferView(buf)
+            self.sz = view.view.len
             self.ptr = view.buf
             self._object_to_pin = view
         else:
@@ -4555,26 +4559,17 @@ cdef class _MultipleBytesPackedAnyMessageReader:
 
 @cython.internal
 cdef class _AlignedBuffer:
-    cdef char * buf
-    cdef bint allocated
-    cdef Py_buffer view
+    cdef char *buf
 
-    # other should also have a length that's a multiple of 8
-    def __init__(self, other):
-        if PyObject_GetBuffer(other, &self.view, PyBUF_SIMPLE) != 0:
-            raise KjException("could not get read buffer")
-        other_len = len(other)
-
-        # malloc is defined as being word aligned
-        # we don't care about adding NULL terminating character
-        self.buf = <char *>malloc(other_len)
-        memcpy(self.buf, self.view.buf, other_len)
-        self.allocated = True
+    cdef void copy_from(self, const void *source, Py_ssize_t size) except *:
+        self.buf = <char *>malloc(size if size else 1)
+        if self.buf == NULL:
+            raise MemoryError()
+        if size:
+            memcpy(self.buf, source, size)
 
     def __dealloc__(self):
-        if self.allocated:
-            free(self.buf)
-        PyBuffer_Release(&self.view)
+        free(self.buf)
 
 
 @cython.internal
@@ -4638,16 +4633,17 @@ cdef class _FlatArrayMessageReader(_MessageReader):
     def __init__(self, buf, traversal_limit_in_words=None, nesting_limit=None):
         cdef schema_cpp.ReaderOptions opts = make_reader_opts(traversal_limit_in_words, nesting_limit)
         cdef _AlignedBuffer aligned
-
-        sz = len(buf)
-        if sz % 8 != 0:
-            raise ValueError("input length must be a multiple of eight bytes")
-
+        cdef _BufferView view
+        cdef Py_ssize_t sz
         cdef char * ptr
         if isinstance(buf, bytes):
+            sz = PyBytes_GET_SIZE(buf)
+            if sz % 8 != 0:
+                raise ValueError("input length must be a multiple of eight bytes")
             ptr = buf
             if (<uintptr_t>ptr) % 8 != 0:
-                aligned = _AlignedBuffer(buf)
+                aligned = _AlignedBuffer()
+                aligned.copy_from(ptr, sz)
                 ptr = aligned.buf
                 self._object_to_pin = aligned
             else:
@@ -4655,6 +4651,10 @@ cdef class _FlatArrayMessageReader(_MessageReader):
             self._buffer_view = None
         elif PyObject_CheckBuffer(buf):
             view = _BufferView(buf)
+            sz = view.view.len
+            if sz % 8 != 0:
+                view.close()
+                raise ValueError("input length must be a multiple of eight bytes")
             ptr = view.buf
             self._object_to_pin = view
             self._buffer_view = view
@@ -4678,41 +4678,45 @@ cdef class _FlatArrayMessageReader(_MessageReader):
 cdef class _SegmentArrayMessageReader(_MessageReader):
 
     cdef object _objects_to_pin
-    cdef uint num_segments
+    cdef Py_ssize_t acquired_views
     cdef schema_cpp.ConstWordArrayPtr* _seg_ptrs
     cdef Py_buffer* views
 
     def __init__(self, segments, traversal_limit_in_words=None, nesting_limit=None):
         cdef schema_cpp.ReaderOptions opts = make_reader_opts(traversal_limit_in_words, nesting_limit)
-        # take a Python array of bytes and constructs a ConstWordArrayArrayPtr
-        num_segments = len(segments)
-        cdef schema_cpp.ConstWordArrayPtr seg_ptr
-        self._seg_ptrs = <schema_cpp.ConstWordArrayPtr*>malloc(num_segments * sizeof(schema_cpp.ConstWordArrayPtr))
-        self.views = <Py_buffer*>malloc(num_segments * sizeof(Py_buffer))
-        self.num_segments = num_segments
-        self._objects_to_pin = []
-        for i in range(0, num_segments):
-            if PyObject_GetBuffer(segments[i], &self.views[i], PyBUF_SIMPLE) != 0:
-                raise KjException("could not get read buffer")
+        cdef Py_ssize_t num_segments = len(segments)
+        cdef Py_buffer *view
+        cdef void *ptr
+        cdef _AlignedBuffer aligned
 
-            if (<uintptr_t>self.views[i].buf) % 8 != 0:
-                aligned = _AlignedBuffer(segments[i])
-                self.views[i].buf = aligned.buf
+        self._seg_ptrs = <schema_cpp.ConstWordArrayPtr*>calloc(num_segments, sizeof(schema_cpp.ConstWordArrayPtr))
+        self.views = <Py_buffer*>calloc(num_segments, sizeof(Py_buffer))
+        if num_segments and (self._seg_ptrs == NULL or self.views == NULL):
+            raise MemoryError()
+
+        self._objects_to_pin = []
+        for i in range(num_segments):
+            view = &self.views[i]
+            _PyObject_GetBuffer_checked(segments[i], view, PyBUF_SIMPLE)
+            self.acquired_views = i + 1
+
+            ptr = view.buf
+            if (<uintptr_t>ptr) % 8 != 0:
+                aligned = _AlignedBuffer()
+                aligned.copy_from(ptr, view.len)
+                ptr = aligned.buf
                 self._objects_to_pin.append(aligned)
-            else:
-                self._objects_to_pin.append(segments[i])
-            seg_ptr = schema_cpp.ConstWordArrayPtr(<schema_cpp.word*>self.views[i].buf, self.views[i].len//8)
-            self._seg_ptrs[i] = seg_ptr
+            self._seg_ptrs[i] = schema_cpp.ConstWordArrayPtr(<schema_cpp.word*>ptr, view.len // 8)
         self.thisptr = new schema_cpp.SegmentArrayMessageReader(
             schema_cpp.ConstWordArrayArrayPtr(self._seg_ptrs, num_segments),
             opts)
 
     def __dealloc__(self):
+        del self.thisptr
         free(self._seg_ptrs)
-        for i in range(0, self.num_segments):
+        for i in range(self.acquired_views):
             PyBuffer_Release(&self.views[i])
         free(self.views)
-        del self.thisptr
 
 
 @cython.internal
