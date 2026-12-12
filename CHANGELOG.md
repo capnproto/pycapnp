@@ -1,3 +1,15 @@
+## v2.3.0 (2026-12-11)
+- Add `to_segment_views()` for zero-copy serialization (#405)
+- Send `-> stream` RPC methods with `Request::sendStreaming()` and flow control sized from `SO_SNDBUF` (#409)
+- Add Windows ARM64 wheels (#411)
+- Fix memory leak in `get_data_as_view()` and handle uninitialized `Data` fields (#406)
+- Fix reference cycle in `from_dict()` by checking field types via the C++ schema (#407)
+- Keep `from_bytes()` buffers exported while a `get_data_as_view()` view is alive; resizing/closing now raises `BufferError` and creating a view after exiting the context raises `ValueError` (#414)
+- Use exported buffer byte length when reading buffers in `from_segments()`, `from_bytes()`, and `read_multiple_bytes()`, and fix buffer release on acquisition errors (#415)
+- Fix wheel builds on Linux, macOS, and Windows (#413)
+- Pin `ruff` in the lint dependency group and CI (#408)
+- Fix typo in docs index page (#410)
+
 ## v2.2.4 (2026-07-03)
 - Fix memory leak in `_DynamicCapabilityClient._send_helper()` (#398)
 - Fix SIGSEGV (NULL pointer dereference) on malformed Text field

@@ -23,8 +23,8 @@ from buildutils.build import build_libcapnp
 from buildutils.bundle import fetch_libcapnp
 
 MAJOR = 2
-MINOR = 2
-MICRO = 4
+MINOR = 3
+MICRO = 0
 TAG = ""
 VERSION = "%d.%d.%d%s" % (MAJOR, MINOR, MICRO, TAG)
 
