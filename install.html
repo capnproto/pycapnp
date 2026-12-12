@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; capnp 2.2.4 documentation</title>
+    <title>Installation &#8212; capnp 2.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=4e6cfea6"></script>
+    <script src="_static/documentation_options.js?v=c3c8ae58"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -31,7 +31,7 @@
         <li class="right" >
           <a href="index.html" title="pycapnp"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Installation</a></li> 
       </ul>
     </div>  
@@ -59,11 +59,11 @@
 </pre></div>
 </div>
 <p>If you’re using an older Linux distro (e.g. CentOS 6) you many need to set <cite>LDFLAGS=”-Wl,–no-as-needed -lrt”</cite>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LDFLAGS</span><span class="o">=</span><span class="s2">&quot;-Wl,--no-as-needed -lrt&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">binary</span> <span class="p">:</span><span class="nb">all</span><span class="p">:</span> <span class="n">pycapnp</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LDFLAGS</span><span class="o">=</span><span class="s2">"-Wl,--no-as-needed -lrt"</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">binary</span> <span class="p">:</span><span class="nb">all</span><span class="p">:</span> <span class="n">pycapnp</span>
 </pre></div>
 </div>
 <p>It’s also possible to specify the libcapnp url when bundling (this may not work, there be dragons):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">binary</span> <span class="p">:</span><span class="nb">all</span><span class="p">:</span> <span class="o">-</span><span class="n">C</span> <span class="n">force</span><span class="o">-</span><span class="n">bundled</span><span class="o">-</span><span class="n">libcapnp</span><span class="o">=</span><span class="kc">True</span> <span class="o">-</span><span class="n">C</span> <span class="n">libcapnp</span><span class="o">-</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;https://github.com/capnproto/capnproto/archive/master.tar.gz&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">binary</span> <span class="p">:</span><span class="nb">all</span><span class="p">:</span> <span class="o">-</span><span class="n">C</span> <span class="n">force</span><span class="o">-</span><span class="n">bundled</span><span class="o">-</span><span class="n">libcapnp</span><span class="o">=</span><span class="kc">True</span> <span class="o">-</span><span class="n">C</span> <span class="n">libcapnp</span><span class="o">-</span><span class="n">url</span><span class="o">=</span><span class="s2">"https://github.com/capnproto/capnproto/archive/master.tar.gz"</span>
 </pre></div>
 </div>
 </section>
@@ -117,7 +117,7 @@
 <p>Useful command-line arguments are available for pip install:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">C</span> <span class="n">force</span><span class="o">-</span><span class="n">bundled</span><span class="o">-</span><span class="n">libcapnp</span><span class="o">=</span><span class="kc">True</span>
 <span class="o">-</span><span class="n">C</span> <span class="n">force</span><span class="o">-</span><span class="n">system</span><span class="o">-</span><span class="n">libcapnp</span><span class="o">=</span><span class="kc">True</span>
-<span class="o">-</span><span class="n">C</span> <span class="n">libcapnp</span><span class="o">-</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;https://github.com/capnproto/capnproto/archive/master.tar.gz&quot;</span>
+<span class="o">-</span><span class="n">C</span> <span class="n">libcapnp</span><span class="o">-</span><span class="n">url</span><span class="o">=</span><span class="s2">"https://github.com/capnproto/capnproto/archive/master.tar.gz"</span>
 </pre></div>
 </div>
 <p>Testing is done through pytest:</p>
@@ -199,13 +199,13 @@
         <li class="right" >
           <a href="index.html" title="pycapnp"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Installation</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2013-2019 (Jason Paryani), 2019-2020 (Jacob Alexander).
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>

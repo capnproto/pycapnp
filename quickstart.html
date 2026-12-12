@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Quickstart &#8212; capnp 2.2.4 documentation</title>
+    <title>Quickstart &#8212; capnp 2.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=4e6cfea6"></script>
+    <script src="_static/documentation_options.js?v=c3c8ae58"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -31,7 +31,7 @@
         <li class="right" >
           <a href="install.html" title="Installation"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Quickstart</a></li> 
       </ul>
     </div>  
@@ -57,7 +57,7 @@
 </div>
 <p>This will look all through all the directories in your sys.path/PYTHONPATH, and try to find a file of the form ‘addressbook.capnp’. If you want to disable the import hook magic that <cite>import capnp</cite> adds, and load manually, here’s how:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">capnp</span><span class="o">.</span><span class="n">remove_import_hook</span><span class="p">()</span>
-<span class="n">addressbook_capnp</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<span class="n">addressbook_capnp</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For future reference, here is the Cap’n Proto schema. Also available in the github repository under <a class="reference external" href="https://github.com/capnproto/pycapnp/tree/master/examples">examples/addressbook.capnp</a>:</p>
@@ -116,17 +116,17 @@
 </div>
 <p>Notice that we used <cite>addressbook_capnp</cite> from the previous section: <a class="reference internal" href="#load-a-cap-n-proto-schema">Load a Cap’n Proto Schema</a>.</p>
 <p>Also as a shortcut, you can pass keyword arguments to the <cite>new_message</cite> function, and those fields will be set in the new message:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">person</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;alice&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">person</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'alice'</span><span class="p">)</span>
 <span class="c1"># is equivalent to:</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
-<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;alice&#39;</span>
+<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'alice'</span>
 </pre></div>
 </div>
 </section>
 <section id="list">
 <h3>List<a class="headerlink" href="#list" title="Link to this heading">¶</a></h3>
 <p>Allocating a list inside of an object requires use of the <cite>init</cite> function:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">people</span> <span class="o">=</span> <span class="n">addresses</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;people&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">people</span> <span class="o">=</span> <span class="n">addresses</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'people'</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>For now, let’s grab the first element out of this list and assign it to a variable named <cite>alice</cite>:</p>
@@ -150,8 +150,8 @@
 </ul>
 <p>You can assign straight to the variable with the corresponding Python type. For Blobs, you use strings. Assignment happens just by using the <cite>.</cite> syntax on the object you contstructed above:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alice</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="mi">123</span>
-<span class="n">alice</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;Alice&#39;</span>
-<span class="n">alice</span><span class="o">.</span><span class="n">email</span> <span class="o">=</span> <span class="s1">&#39;alice@example.com&#39;</span>
+<span class="n">alice</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'Alice'</span>
+<span class="n">alice</span><span class="o">.</span><span class="n">email</span> <span class="o">=</span> <span class="s1">'alice@example.com'</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -162,16 +162,16 @@
 <section id="enums">
 <h3>Enums<a class="headerlink" href="#enums" title="Link to this heading">¶</a></h3>
 <p>First we’ll allocate a length one list of phonenumbers for <cite>alice</cite>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;phones&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'phones'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Note that even though it was a length 1 list, it was still a list that was returned, and we extracted the first (and only) element with <cite>[0]</cite>.</p>
 <p>Enums are treated like strings, and you assign to them like they were a Text field:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">&#39;mobile&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'mobile'</span>
 </pre></div>
 </div>
 <p>If you assign an invalid value to one, you will get a ValueError:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'foo'</span>
 <span class="o">---------------------------------------------------------------------------</span>
 <span class="n">KjException</span>                                <span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">)</span>
 <span class="o">...</span>
@@ -182,7 +182,7 @@
 <section id="unions">
 <h3>Unions<a class="headerlink" href="#unions" title="Link to this heading">¶</a></h3>
 <p>For the most part, you just treat them like structs:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alice</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">school</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alice</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">school</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 </pre></div>
 </div>
 <p>Now the <cite>school</cite> field is the active part of the union, and we’ve assigned <cite>‘MIT’</cite> to it. You can query which field is set in a union with <cite>which()</cite>, shown in <a class="reference internal" href="#reading-unions">Reading Unions</a></p>
@@ -197,8 +197,8 @@
 # Raises a KjException</p>
 </div>
 <p>The problem is that a struct within a union isn’t initialized automatically. You have to do the following:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">school</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;school&#39;</span><span class="p">)</span>
-<span class="n">school</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;MIT&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">school</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'school'</span><span class="p">)</span>
+<span class="n">school</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"MIT"</span>
 </pre></div>
 </div>
 <p>Note that this is similar to <cite>init</cite> for lists, but you don’t pass a size. Requiring the <cite>init</cite> makes it more clear that a memory allocation is occurring, and will hopefully make you mindful that you shouldn’t set more than 1 field inside of a union, else you risk a memory leak</p>
@@ -206,7 +206,7 @@
 <section id="writing-to-a-file">
 <h3>Writing to a File<a class="headerlink" href="#writing-to-a-file" title="Link to this heading">¶</a></h3>
 <p>Once you’re done assigning to all the fields in a message, you can write it to a file like so:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -216,7 +216,7 @@
 <h3>Writing to a socket<a class="headerlink" href="#writing-to-a-socket" title="Link to this heading">¶</a></h3>
 <p>Alternatively, you can write to a socket. This is useful if you want to send the message over the network or to another process.
 A full example of this is available on GitHub <a class="reference external" href="https://github.com/capnproto/pycapnp/blob/master/examples/async_socket_message_client.py">examples/async_socket_message_client.py</a>.:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
 <span class="k">await</span> <span class="n">addresses</span><span class="o">.</span><span class="n">write_async</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -231,7 +231,7 @@ A full example of this is available on GitHub <a class="reference external" href
 <section id="reading-from-a-file">
 <h3>Reading from a file<a class="headerlink" href="#reading-from-a-file" title="Link to this heading">¶</a></h3>
 <p>Much like before, you will have to de-serialize the message from a file descriptor:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -249,7 +249,7 @@ A full example of this is available on GitHub <a class="reference external" href
 <h3>Reading from a socket<a class="headerlink" href="#reading-from-a-socket" title="Link to this heading">¶</a></h3>
 <p>The same as for writing, you can read from a socket. This is useful if you want to receive the message over the network or from another process.
 A full example of this is available on GitHub <a class="reference external" href="https://github.com/capnproto/pycapnp/blob/master/examples/async_socket_message_client.py">examples/async_socket_message_client.py</a>.:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
 <span class="n">message</span> <span class="o">=</span> <span class="k">await</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read_async</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -262,9 +262,9 @@ A full example of this is available on GitHub <a class="reference external" href
 <h3>Reading Fields<a class="headerlink" href="#reading-fields" title="Link to this heading">¶</a></h3>
 <p>Fields are very easy to read. You just use the <cite>.</cite> syntax as before. Lists behave just like normal Python lists:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">addresses</span><span class="o">.</span><span class="n">people</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">phones</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -274,14 +274,14 @@ A full example of this is available on GitHub <a class="reference external" href
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">which</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">which</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">which</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">&#39;unemployed&#39;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;unemployed&#39;</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">&#39;employer&#39;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;employer:&#39;</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">employer</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">&#39;school&#39;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;student at:&#39;</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">school</span><span class="p">)</span>
-<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">&#39;selfEmployed&#39;</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;self employed&#39;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">'unemployed'</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'unemployed'</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">'employer'</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'employer:'</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">employer</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">'school'</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'student at:'</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">employment</span><span class="o">.</span><span class="n">school</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">which</span> <span class="o">==</span> <span class="s1">'selfEmployed'</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'self employed'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -294,20 +294,20 @@ A full example of this is available on GitHub <a class="reference external" href
 <p>As shown in the examples above, there is file serialization with <cite>write()</cite>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
 <span class="o">...</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>And similarly for reading:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>There are packed versions as well:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write_packed</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="o">...</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read_packed</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -317,12 +317,12 @@ A full example of this is available on GitHub <a class="reference external" href
 <p>The above methods only guaranteed to work if your file contains a single message. If you have more than 1 message serialized sequentially in your file, then you need to use these convenience functions:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
 <span class="o">...</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
     <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1"># write 3 messages</span>
 
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">addresses</span> <span class="ow">in</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read_multiple</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">addresses</span><span class="p">)</span>
 </pre></div>
@@ -340,17 +340,17 @@ A full example of this is available on GitHub <a class="reference external" href
 </pre></div>
 </div>
 <p>For the reverse, all you have to do is pass keyword arguments to the new_message constructor:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span> <span class="p">:</span> <span class="s1">&#39;alice&#39;</span><span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">my_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'name'</span> <span class="p">:</span> <span class="s1">'alice'</span><span class="p">}</span>
 <span class="n">alice</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">(</span><span class="o">**</span><span class="n">my_dict</span><span class="p">)</span>
-<span class="c1"># equivalent to: alice = addressbook_capnp.Person.new_message(name=&#39;alice&#39;)</span>
+<span class="c1"># equivalent to: alice = addressbook_capnp.Person.new_message(name='alice')</span>
 </pre></div>
 </div>
 <p>It’s also worth noting, you can use python lists/dictionaries interchangably with their Cap’n Proto equivalent types:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">book</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">new_message</span><span class="p">(</span><span class="n">people</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;Alice&#39;</span><span class="p">}])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">book</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">new_message</span><span class="p">(</span><span class="n">people</span><span class="o">=</span><span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'Alice'</span><span class="p">}])</span>
 <span class="o">...</span>
 <span class="n">book</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
-<span class="n">book</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;people&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">book</span><span class="o">.</span><span class="n">people</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;Bob&#39;</span><span class="p">}</span>
+<span class="n">book</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'people'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">book</span><span class="o">.</span><span class="n">people</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'Bob'</span><span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -381,10 +381,17 @@ A full example of this is available on GitHub <a class="reference external" href
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">segments</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">to_segments</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>This returns a list of segments, each a byte buffer. Each segment can be, e.g., turned into a ZeroMQ message frame. The list of segments can also be turned back into an object:</p>
+<p>This returns a list of copied, Python-owned <code class="docutils literal notranslate"><span class="pre">bytes</span></code> objects. Each segment can be, e.g., turned into a ZeroMQ message frame. The list of segments can also be turned back into an object:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">alice</span> <span class="o">=</span> <span class="n">addressbook_capnp</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">from_segments</span><span class="p">(</span><span class="n">segments</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>For high-throughput code that can safely consume borrowed buffers, <code class="docutils literal notranslate"><span class="pre">to_segment_views()</span></code> exposes the same output segments without copying them into Python <code class="docutils literal notranslate"><span class="pre">bytes</span></code> objects:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">segment_views</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">to_segment_views</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">segment</span> <span class="ow">in</span> <span class="n">segment_views</span><span class="p">:</span>
+    <span class="n">transport</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">segment</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Each segment view supports the Python buffer protocol and is read-only. The returned views borrow memory from the message builder’s arena, so do not mutate, reset, or reuse the builder while any segment view is still in use. If you need data that remains independent of the builder lifetime, use <code class="docutils literal notranslate"><span class="pre">to_segments()</span></code> instead.</p>
 <p>For more information, please refer to the following links:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://stackoverflow.com/questions/28149139/serializing-mutable-state-and-sending-it-asynchronously-over-the-network-with-ne/28156323#28156323">Advice on minimizing copies from Cap’n Proto</a> (from the author of Cap’n Proto)</p></li>
@@ -432,8 +439,8 @@ To ensure proper creation, usage, and cleanup of the KJ event loop, a context ma
 through <a class="reference internal" href="capnp.html#capnp.lib.capnp._AsyncIoStream.create_connection" title="capnp.lib.capnp._AsyncIoStream.create_connection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_connection()</span></code></a>. A thin wrapper around <code class="xref py py-meth docutils literal notranslate"><span class="pre">asyncio.get_running_loop().create_connection()</span></code>
 that adds all required Protocol handling:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">host</span> <span class="o">=</span> <span class="s1">&#39;localhost&#39;</span>
-    <span class="n">port</span> <span class="o">=</span> <span class="s1">&#39;6000&#39;</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="s1">'localhost'</span>
+    <span class="n">port</span> <span class="o">=</span> <span class="s1">'6000'</span>
     <span class="n">connection</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">capnp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">()))</span>
@@ -445,8 +452,8 @@ that adds all required Protocol handling:</p>
 </div>
 <p>In the next step, this created connection can be passed to <a class="reference internal" href="capnp.html#capnp.TwoPartyClient" title="capnp.TwoPartyClient"><code class="xref py py-meth docutils literal notranslate"><span class="pre">capnp.TwoPartyClient()</span></code></a> to create the client object:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">host</span> <span class="o">=</span> <span class="s1">&#39;localhost&#39;</span>
-    <span class="n">port</span> <span class="o">=</span> <span class="s1">&#39;6000&#39;</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="s1">'localhost'</span>
+    <span class="n">port</span> <span class="o">=</span> <span class="s1">'6000'</span>
     <span class="n">connection</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">)</span>
     <span class="n">client</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">TwoPartyClient</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
     <span class="c1">## Bootstrap Here ##</span>
@@ -458,10 +465,10 @@ that adds all required Protocol handling:</p>
 <h5>SSL/TLS Client<a class="headerlink" href="#ssl-tls-client" title="Link to this heading">¶</a></h5>
 <p>SSL/TLS setup effectively wraps the socket transport. You’ll need an SSL certificate, for this example, we’ll use a self-signed certificate. Since we wrap around the asyncio connection interface, the SSL/TLS setup is done through the <code class="xref py py-obj docutils literal notranslate"><span class="pre">ssl`</span></code> parameter of <a class="reference internal" href="capnp.html#capnp.lib.capnp._AsyncIoStream.create_connection" title="capnp.lib.capnp._AsyncIoStream.create_connection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_connection()</span></code></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">host</span> <span class="o">=</span> <span class="s1">&#39;localhost&#39;</span>
-    <span class="n">port</span> <span class="o">=</span> <span class="s1">&#39;6000&#39;</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="s1">'localhost'</span>
+    <span class="n">port</span> <span class="o">=</span> <span class="s1">'6000'</span>
     <span class="c1"># Setup SSL context</span>
-    <span class="n">ctx</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">(</span><span class="n">ssl</span><span class="o">.</span><span class="n">Purpose</span><span class="o">.</span><span class="n">SERVER_AUTH</span><span class="p">,</span> <span class="n">cafile</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">&quot;selfsigned.cert&quot;</span><span class="p">))</span>
+    <span class="n">ctx</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">(</span><span class="n">ssl</span><span class="o">.</span><span class="n">Purpose</span><span class="o">.</span><span class="n">SERVER_AUTH</span><span class="p">,</span> <span class="n">cafile</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">"selfsigned.cert"</span><span class="p">))</span>
 
     <span class="n">connection</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_connection</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="n">ssl</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">)</span>
     <span class="n">client</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">TwoPartyClient</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
@@ -471,7 +478,7 @@ that adds all required Protocol handling:</p>
 </pre></div>
 </div>
 <p>Due to a <a class="reference external" href="https://bugs.python.org/issue36709">bug</a> in Python 3.8 asyncio client needs to be initialized in a slightly different way:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">new_event_loop</span><span class="p">()</span>
     <span class="n">loop</span><span class="o">.</span><span class="n">run_until_complete</span><span class="p">(</span><span class="n">capnp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">(</span><span class="n">parse_args</span><span class="p">()</span><span class="o">.</span><span class="n">host</span><span class="p">)))</span>
 </pre></div>
@@ -496,7 +503,7 @@ that adds all required Protocol handling:</p>
 </div>
 <p>This creates a request for the method named ‘evaluate’, sets <cite>expression.literal</cite> in that call’s parameters to 123, and then sends the request and returns a promise (all non-blocking).</p>
 <p>The shorter syntax for calling methods is:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">eval_promise</span> <span class="o">=</span> <span class="n">calculator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">({</span><span class="s2">&quot;literal&quot;</span><span class="p">:</span> <span class="mi">123</span><span class="p">})</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">eval_promise</span> <span class="o">=</span> <span class="n">calculator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">({</span><span class="s2">"literal"</span><span class="p">:</span> <span class="mi">123</span><span class="p">})</span>
 </pre></div>
 </div>
 <p>The major shortcoming with this method is that expressing complex fields with many nested sub-structs can become very tedious.</p>
@@ -537,13 +544,13 @@ the lifetime properly:</p>
     <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">TwoPartyServer</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">bootstrap</span><span class="o">=</span><span class="n">CalculatorImpl</span><span class="p">())</span><span class="o">.</span><span class="n">on_disconnect</span><span class="p">()</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">host</span> <span class="o">=</span> <span class="s1">&#39;localhost&#39;</span>
-    <span class="n">port</span> <span class="o">=</span> <span class="s1">&#39;6000&#39;</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="s1">'localhost'</span>
+    <span class="n">port</span> <span class="o">=</span> <span class="s1">'6000'</span>
     <span class="n">server</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_server</span><span class="p">(</span><span class="n">new_connection</span><span class="p">,</span> <span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="p">)</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">server</span><span class="p">:</span>
         <span class="k">await</span> <span class="n">server</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">capnp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">()))</span>
 </pre></div>
 </div>
@@ -558,14 +565,14 @@ the lifetime properly:</p>
     <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">TwoPartyServer</span><span class="p">(</span><span class="n">stream</span><span class="p">,</span> <span class="n">bootstrap</span><span class="o">=</span><span class="n">CalculatorImpl</span><span class="p">())</span><span class="o">.</span><span class="n">on_disconnect</span><span class="p">()</span>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">host</span> <span class="o">=</span> <span class="s1">&#39;localhost&#39;</span>
-    <span class="n">port</span> <span class="o">=</span> <span class="s1">&#39;6000&#39;</span>
+    <span class="n">host</span> <span class="o">=</span> <span class="s1">'localhost'</span>
+    <span class="n">port</span> <span class="o">=</span> <span class="s1">'6000'</span>
 
     <span class="c1"># Setup SSL context</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">(</span><span class="n">ssl</span><span class="o">.</span><span class="n">Purpose</span><span class="o">.</span><span class="n">CLIENT_AUTH</span><span class="p">)</span>
     <span class="n">ctx</span><span class="o">.</span><span class="n">load_cert_chain</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">&quot;selfsigned.cert&quot;</span><span class="p">),</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">&quot;selfsigned.key&quot;</span><span class="p">),</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">"selfsigned.cert"</span><span class="p">),</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">this_dir</span><span class="p">,</span> <span class="s2">"selfsigned.key"</span><span class="p">),</span>
     <span class="p">)</span>
 
     <span class="n">server</span> <span class="o">=</span> <span class="k">await</span> <span class="n">capnp</span><span class="o">.</span><span class="n">AsyncIoStream</span><span class="o">.</span><span class="n">create_server</span><span class="p">(</span>
@@ -574,7 +581,7 @@ the lifetime properly:</p>
     <span class="k">async</span> <span class="k">with</span> <span class="n">server</span><span class="p">:</span>
         <span class="k">await</span> <span class="n">server</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">capnp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">()))</span>
 </pre></div>
 </div>
@@ -585,10 +592,10 @@ the lifetime properly:</p>
 <p>Here’s a part of how you would implement a Calculator server:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CalculatorImpl</span><span class="p">(</span><span class="n">calculator_capnp</span><span class="o">.</span><span class="n">Calculator</span><span class="o">.</span><span class="n">Server</span><span class="p">):</span>
 
-    <span class="s2">&quot;Implementation of the Calculator Cap&#39;n Proto interface.&quot;</span>
+    <span class="s2">"Implementation of the Calculator Cap'n Proto interface."</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expression</span><span class="p">,</span> <span class="n">_context</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">evaluate_impl</span><span class="p">(</span><span class="n">expression</span><span class="p">)</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="n">_context</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="s1">&#39;value&#39;</span><span class="p">,</span> <span class="n">ValueImpl</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">evaluate_impl</span><span class="p">(</span><span class="n">expression</span><span class="p">)</span><span class="o">.</span><span class="n">then</span><span class="p">(</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="n">_context</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">,</span> <span class="n">ValueImpl</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">defFunction_context</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
         <span class="n">params</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">params</span>
@@ -735,13 +742,13 @@ the lifetime properly:</p>
         <li class="right" >
           <a href="install.html" title="Installation"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Quickstart</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2013-2019 (Jason Paryani), 2019-2020 (Jacob Alexander).
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>

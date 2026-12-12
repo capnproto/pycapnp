@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API Reference &#8212; capnp 2.2.4 documentation</title>
+    <title>API Reference &#8212; capnp 2.3.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=4e6cfea6"></script>
+    <script src="_static/documentation_options.js?v=c3c8ae58"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" >
           <a href="quickstart.html" title="Quickstart"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
       </ul>
     </div>  
@@ -43,32 +43,32 @@
 <p>Example Usage:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">capnp</span>
 
-<span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 
 <span class="c1"># Building</span>
 <span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">newMessage</span><span class="p">()</span>
-<span class="n">people</span> <span class="o">=</span> <span class="n">addresses</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;people&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">people</span> <span class="o">=</span> <span class="n">addresses</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'people'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
 <span class="n">alice</span> <span class="o">=</span> <span class="n">people</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">alice</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="mi">123</span>
-<span class="n">alice</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;Alice&#39;</span>
-<span class="n">alice</span><span class="o">.</span><span class="n">email</span> <span class="o">=</span> <span class="s1">&#39;alice@example.com&#39;</span>
-<span class="n">alicePhone</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;phones&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">&#39;mobile&#39;</span>
+<span class="n">alice</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'Alice'</span>
+<span class="n">alice</span><span class="o">.</span><span class="n">email</span> <span class="o">=</span> <span class="s1">'alice@example.com'</span>
+<span class="n">alicePhone</span> <span class="o">=</span> <span class="n">alice</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'phones'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">alicePhone</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'mobile'</span>
 
-<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span>
 <span class="n">addresses</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
 <span class="c1"># Reading</span>
-<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example.bin&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example.bin'</span><span class="p">)</span>
 
 <span class="n">addresses</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">AddressBook</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">addresses</span><span class="o">.</span><span class="n">people</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">phones</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="s1">':'</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">number</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="classes">
@@ -257,8 +257,8 @@ Changes in the new builder will not reflect in the original reader.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
-<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
+<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
+<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
 </ul>
 </dd>
 </dl>
@@ -276,6 +276,14 @@ strategies including shared memory.</p>
 <dt class="sig sig-object py" id="capnp.lib.capnp._Response.get_data_as_view">
 <span class="sig-name descname"><span class="pre">get_data_as_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capnp.lib.capnp._Response.get_data_as_view" title="Link to this definition">¶</a></dt>
 <dd><p>Efficiently get a read-only memoryview for a DATA field without copying.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The returned memoryview <em>borrows</em> memory owned by this message. It stays valid while
+the memoryview (and any object derived from it) is alive; an internal exporter pins
+this reader for that duration. Do not let the message be mutated underneath an
+outstanding view.</p>
+</div>
+<p>An unset/empty DATA field yields a valid, zero-length view (it does not raise).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -419,7 +427,7 @@ meaningful with this library. Loading a schema is much like loading
 a Python module (and load even returns a <cite>ModuleType</cite>). Once it’s been
 loaded, you use it much like any other Module:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">parser</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">SchemaParser</span><span class="p">()</span>
-<span class="n">addressbook</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<span class="n">addressbook</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="nb">print</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">qux</span> <span class="c1"># qux is a top level constant</span>
 <span class="c1"># 123</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
@@ -428,10 +436,10 @@ loaded, you use it much like any other Module:</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – A relative or absolute path to a Cap’n Proto schema</p></li>
-<li><p><strong>display_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The name internally used by the Cap’n Proto library
+<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A relative or absolute path to a Cap’n Proto schema</p></li>
+<li><p><strong>display_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name internally used by the Cap’n Proto library
 for the loaded schema. By default, it’s just os.path.basename(file_name)</p></li>
-<li><p><strong>imports</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a>) – A list of str directories to add to the import path.</p></li>
+<li><p><strong>imports</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – A list of str directories to add to the import path.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -501,8 +509,8 @@ so you will typically never need to use this function.:</p>
 <span class="n">capnp</span><span class="o">.</span><span class="n">add_import_hook</span><span class="p">()</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">addressbook_capnp</span>
-<span class="c1"># equivalent to capnp.load(&#39;addressbook.capnp&#39;, &#39;addressbook&#39;, sys.path),</span>
-<span class="c1"># except it will search for &#39;addressbook.capnp&#39; in all directories of sys.path</span>
+<span class="c1"># equivalent to capnp.load('addressbook.capnp', 'addressbook', sys.path),</span>
+<span class="c1"># except it will search for 'addressbook.capnp' in all directories of sys.path</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -528,7 +536,7 @@ loop is running. When the context manager is exited, the KJ event loop is
 shut down properly and pending tasks are cancelled.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>[</strong><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.14)"><strong>RuntimeError</strong></a><strong>]</strong> – If the KJ event loop is already running (on this thread).</p>
+<dd class="field-odd"><p><strong>[</strong><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a><strong>]</strong> – If the KJ event loop is already running (on this thread).</p>
 </dd>
 </dl>
 <div class="admonition warning">
@@ -557,7 +565,7 @@ shut down properly and pending tasks are cancelled.</p>
 meaningful with this library. Loading a schema is much like loading
 a Python module (and load even returns a <cite>ModuleType</cite>). Once it’s been
 loaded, you use it much like any other Module:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="nb">print</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">qux</span> <span class="c1"># qux is a top level constant in the addressbook.capnp schema</span>
 <span class="c1"># 123</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
@@ -566,10 +574,10 @@ loaded, you use it much like any other Module:</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – A relative or absolute path to a Cap’n Proto schema</p></li>
-<li><p><strong>display_name</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The name internally used by the Cap’n Proto library
+<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A relative or absolute path to a Cap’n Proto schema</p></li>
+<li><p><strong>display_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name internally used by the Cap’n Proto library
 for the loaded schema. By default, it’s just os.path.basename(file_name)</p></li>
-<li><p><strong>imports</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)"><em>list</em></a>) – A list of str directories to add to the import path.</p></li>
+<li><p><strong>imports</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>) – A list of str directories to add to the import path.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -615,14 +623,22 @@ one yourself, but you may end up using some of their member methods.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>buf</strong> (<em>buffer</em>) – Any Python object that supports the buffer interface.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
-<li><p><strong>builder</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – If true, return a builder object.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>builder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If true, return a builder object.</p></li>
 </ul>
 </dd>
 </dl>
 <p>Enabling <cite>builder</cite> will allow you to change the contents of <cite>buf</cite>, so do this with care.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For buffers other than <code class="docutils literal notranslate"><span class="pre">bytes</span></code> (<code class="docutils literal notranslate"><span class="pre">bytearray</span></code>, <code class="docutils literal notranslate"><span class="pre">mmap</span></code>, <code class="docutils literal notranslate"><span class="pre">memoryview</span></code>, …) the
+message stops holding the buffer when the <code class="docutils literal notranslate"><span class="pre">with</span></code> block ends. Do not use the
+returned reader, or any reader obtained from it, after the block. Views from
+<a class="reference internal" href="#capnp._DynamicStructReader.get_data_as_view" title="capnp._DynamicStructReader.get_data_as_view"><code class="xref py py-meth docutils literal notranslate"><span class="pre">_DynamicStructReader.get_data_as_view()</span></code></a> taken inside the block keep the buffer
+exported (so it cannot be resized or closed) until they are released.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#capnp._DynamicStructReader" title="capnp._DynamicStructReader"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicStructReader</span></code></a> or <a class="reference internal" href="#capnp._DynamicStructBuilder" title="capnp._DynamicStructBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicStructBuilder</span></code></a></p>
@@ -638,9 +654,9 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>buf</strong> (<em>buffer</em>) – Any Python object that supports the readable buffer interface.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -657,7 +673,7 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <p>NB: This is not currently supported on PyPy.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)">list</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -669,8 +685,8 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
-<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytearray" title="(in Python v3.14)"><em>bytearray</em></a><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
+<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
+<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytearray" title="(in Python v3.15)"><em>bytearray</em></a><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
 </ul>
 </dd>
 </dl>
@@ -678,7 +694,7 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 allocation strategy.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#dict" title="(in Python v3.14)"><em>dict</em></a>) – A list of fields and their values to initialize in the struct.</p>
+<dd class="field-odd"><p><strong>kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – A list of fields and their values to initialize in the struct.</p>
 </dd>
 </dl>
 <p>Note, kwargs is not an actual argument, but refers to Python’s ability to pass keyword arguments.
@@ -698,9 +714,9 @@ ie. new_message(my_field=100)</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> (<a class="reference internal" href="#capnp.KjException.file" title="capnp.KjException.file"><em>file</em></a>) – A python file-like object. It must be a “real” file, with a <cite>fileno()</cite> method.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -717,9 +733,9 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> (<a class="reference internal" href="#capnp.AsyncIoStream" title="capnp.AsyncIoStream"><em>AsyncIoStream</em></a>) – A AsyncIoStream</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -736,10 +752,10 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> (<a class="reference internal" href="#capnp.KjException.file" title="capnp.KjException.file"><em>file</em></a>) – A python file-like object. It must be a “real” file, with a <cite>fileno()</cite> method.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
-<li><p><strong>skip_copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – By default, each message is copied because the file needs to advance, even if the message is
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>skip_copy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – By default, each message is copied because the file needs to advance, even if the message is
 never read completely. Skip this only if you know what you’re doing.</p></li>
 </ul>
 </dd>
@@ -757,9 +773,9 @@ never read completely. Skip this only if you know what you’re doing.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>buf</strong> (<em>buffer</em>) – Any Python object that supports the buffer interface.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -776,9 +792,9 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>buf</strong> (<em>buffer</em>) – Any Python object that supports the buffer interface.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -795,10 +811,10 @@ Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.<
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> (<a class="reference internal" href="#capnp.KjException.file" title="capnp.KjException.file"><em>file</em></a>) – A python file-like object. It must be a “real” file, with a <cite>fileno()</cite> method.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
-<li><p><strong>skip_copy</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)"><em>bool</em></a>) – By default, each message is copied because the file needs to advance, even if the message is
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>skip_copy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – By default, each message is copied because the file needs to advance, even if the message is
 never read completely. Skip this only if you know what you’re doing.</p></li>
 </ul>
 </dd>
@@ -816,9 +832,9 @@ never read completely. Skip this only if you know what you’re doing.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>file</strong> (<a class="reference internal" href="#capnp.KjException.file" title="capnp.KjException.file"><em>file</em></a>) – A python file-like object. It must be a “real” file, with a <cite>fileno()</cite> method.</p></li>
-<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
+<li><p><strong>traversal_limit_in_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed.
 Is actually a uint64_t, and values can be up to 2^64-1. Default is 8*1024*1024.</p></li>
-<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
+<li><p><strong>nesting_limit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Limits how many total words of data are allowed to be traversed. Default is 64.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -860,10 +876,10 @@ have been defined properly, so you can treat this class mostly like any other it
 The only difference is that instead of a <cite>get</cite> method, __getattr__ is overloaded and the field name
 is passed onto the C++ equivalent <cite>get</cite>. This means you just use . syntax to access any field.
 For field names that don’t follow valid python naming convention for fields, use the global function
-<a class="reference external" href="https://docs.python.org/3/library/functions.html#getattr" title="(in Python v3.14)"><code class="xref py py-func docutils literal notranslate"><span class="pre">getattr()</span></code></a>:</p>
+<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#getattr" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">getattr()</span></code></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">file</span><span class="p">)</span> <span class="c1"># This returns a _DynamicStructReader</span>
 <span class="nb">print</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="c1"># using . syntax</span>
-<span class="nb">print</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">&#39;field-with-hyphens&#39;</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use getattr</span>
+<span class="nb">print</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">'field-with-hyphens'</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use getattr</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -875,8 +891,8 @@ Changes in the new builder will not reflect in the original reader.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
-<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
+<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
+<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
 </ul>
 </dd>
 </dl>
@@ -894,6 +910,14 @@ strategies including shared memory.</p>
 <dt class="sig sig-object py" id="capnp._DynamicStructReader.get_data_as_view">
 <span class="sig-name descname"><span class="pre">get_data_as_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capnp._DynamicStructReader.get_data_as_view" title="Link to this definition">¶</a></dt>
 <dd><p>Efficiently get a read-only memoryview for a DATA field without copying.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The returned memoryview <em>borrows</em> memory owned by this message. It stays valid while
+the memoryview (and any object derived from it) is alive; an internal exporter pins
+this reader for that duration. Do not let the message be mutated underneath an
+outstanding view.</p>
+</div>
+<p>An unset/empty DATA field yields a valid, zero-length view (it does not raise).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -943,7 +967,7 @@ strategies including shared memory.</p>
 <dd><p>Read a Cap’n Proto message from a file descriptor in a packed manner</p>
 <p>You use this class to for reading message(s) from a file. It’s analagous to the inverse of
 <code class="xref py py-func docutils literal notranslate"><span class="pre">_write_packed_message_to_fd()</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">_MessageBuilder</span></code>, but in one class.:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;out.txt&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'out.txt'</span><span class="p">)</span>
 <span class="n">message</span> <span class="o">=</span> <span class="n">_PackedFdMessageReader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 <span class="nb">print</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span>
@@ -962,7 +986,7 @@ strategies including shared memory.</p>
 <dd><p>A method for instantiating Cap’n Proto structs</p>
 <p>You will need to pass in a schema to specify which struct to
 instantiate. Schemas are available in a loaded Cap’n Proto module:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 </pre></div>
@@ -1004,7 +1028,7 @@ Access members with . syntax.</p>
 <dd><p>Read a Cap’n Proto message from a file descriptor</p>
 <p>You use this class to for reading message(s) from a file. It’s analagous to the inverse of
 <code class="xref py py-func docutils literal notranslate"><span class="pre">_write_message_to_fd()</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">_MessageBuilder</span></code>, but in one class:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;out.txt&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'out.txt'</span><span class="p">)</span>
 <span class="n">message</span> <span class="o">=</span> <span class="n">_StreamFdMessageReader</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 <span class="nb">print</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span>
@@ -1023,7 +1047,7 @@ Access members with . syntax.</p>
 <dd><p>A method for instantiating Cap’n Proto structs</p>
 <p>You will need to pass in a schema to specify which struct to
 instantiate. Schemas are available in a loaded Cap’n Proto module:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">get_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 </pre></div>
@@ -1079,16 +1103,16 @@ It has __getitem__ and __len__ defined, but not __setitem__:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
 
-<span class="n">phones</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">init_resizable_list</span><span class="p">(</span><span class="s1">&#39;phones&#39;</span><span class="p">)</span> <span class="c1"># This returns a _DynamicResizableListBuilder</span>
+<span class="n">phones</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">init_resizable_list</span><span class="p">(</span><span class="s1">'phones'</span><span class="p">)</span> <span class="c1"># This returns a _DynamicResizableListBuilder</span>
 
 <span class="n">phone</span> <span class="o">=</span> <span class="n">phones</span><span class="o">.</span><span class="n">add</span><span class="p">()</span>
-<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span>
+<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">'foo'</span>
 <span class="n">phone</span> <span class="o">=</span> <span class="n">phones</span><span class="o">.</span><span class="n">add</span><span class="p">()</span>
-<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">&#39;bar&#39;</span>
+<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">'bar'</span>
 
 <span class="n">phones</span><span class="o">.</span><span class="n">finish</span><span class="p">()</span>
 
-<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;example&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'example'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span>
 <span class="n">person</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1124,12 +1148,12 @@ have been defined properly, so you can treat this class mostly like any other it
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span>
 
-<span class="n">phones</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">&#39;phones&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># This returns a _DynamicListBuilder</span>
+<span class="n">phones</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="s1">'phones'</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># This returns a _DynamicListBuilder</span>
 
 <span class="n">phone</span> <span class="o">=</span> <span class="n">phones</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span>
+<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">'foo'</span>
 <span class="n">phone</span> <span class="o">=</span> <span class="n">phones</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">&#39;bar&#39;</span>
+<span class="n">phone</span><span class="o">.</span><span class="n">number</span> <span class="o">=</span> <span class="s1">'bar'</span>
 
 <span class="k">for</span> <span class="n">phone</span> <span class="ow">in</span> <span class="n">phones</span><span class="p">:</span>
     <span class="nb">print</span> <span class="n">phone</span><span class="o">.</span><span class="n">number</span>
@@ -1144,7 +1168,7 @@ Orphans are useful for dynamically allocating objects for an unknown sized list.
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The index of the element in the list to replace with the newly adopted object</p></li>
+<li><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The index of the element in the list to replace with the newly adopted object</p></li>
 <li><p><strong>orphan</strong> (<a class="reference internal" href="#capnp._DynamicOrphan" title="capnp._DynamicOrphan"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicOrphan</span></code></a>) – A Cap’n proto orphan to adopt. It will be unusable after this operation.</p></li>
 </ul>
 </dd>
@@ -1161,7 +1185,7 @@ Orphans are useful for dynamically allocating objects for an unknown sized list.
 <p>Don’t use this method unless you know what you’re doing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The index of the element in the list to disown</p>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The index of the element in the list to disown</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#capnp._DynamicOrphan" title="capnp._DynamicOrphan"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicOrphan</span></code></a></p>
@@ -1176,8 +1200,8 @@ Orphans are useful for dynamically allocating objects for an unknown sized list.
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The index of the element in the list</p></li>
-<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Size of the element to be initialized.</p></li>
+<li><p><strong>index</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The index of the element in the list</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Size of the element to be initialized.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1193,14 +1217,14 @@ Orphans are useful for dynamically allocating objects for an unknown sized list.
 The only difference is that instead of a <cite>get</cite>/<cite>set</cite> method, __getattr__/__setattr__ is overloaded
 and the field name is passed onto the C++ equivalent function.</p>
 <p>This means you just use . syntax to access or set any field. For field names that don’t follow valid
-python naming convention for fields, use the global functions <a class="reference external" href="https://docs.python.org/3/library/functions.html#getattr" title="(in Python v3.14)"><code class="xref py py-func docutils literal notranslate"><span class="pre">getattr()</span></code></a>/<a class="reference external" href="https://docs.python.org/3/library/functions.html#setattr" title="(in Python v3.14)"><code class="xref py py-func docutils literal notranslate"><span class="pre">setattr()</span></code></a>:</p>
+python naming convention for fields, use the global functions <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#getattr" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">getattr()</span></code></a>/<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#setattr" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">setattr()</span></code></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">person</span> <span class="o">=</span> <span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="o">.</span><span class="n">new_message</span><span class="p">()</span> <span class="c1"># This returns a _DynamicStructBuilder</span>
 
-<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;foo&#39;</span> <span class="c1"># using . syntax</span>
+<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'foo'</span> <span class="c1"># using . syntax</span>
 <span class="nb">print</span> <span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="c1"># using . syntax</span>
 
-<span class="nb">setattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">&#39;field-with-hyphens&#39;</span><span class="p">,</span> <span class="s1">&#39;foo&#39;</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use setattr</span>
-<span class="nb">print</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">&#39;field-with-hyphens&#39;</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use getattr</span>
+<span class="nb">setattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">'field-with-hyphens'</span><span class="p">,</span> <span class="s1">'foo'</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use setattr</span>
+<span class="nb">print</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">person</span><span class="p">,</span> <span class="s1">'field-with-hyphens'</span><span class="p">)</span> <span class="c1"># for names that are invalid for python, use getattr</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -1212,7 +1236,7 @@ Orphans are useful for dynamically allocating objects for an unknown sized list.
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The field name in the struct</p></li>
+<li><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The field name in the struct</p></li>
 <li><p><strong>orphan</strong> (<a class="reference internal" href="#capnp._DynamicOrphan" title="capnp._DynamicOrphan"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicOrphan</span></code></a>) – A Cap’n proto orphan to adopt. It will be unusable after this operation.</p></li>
 </ul>
 </dd>
@@ -1251,8 +1275,8 @@ Changes in the new builder will not reflect in the original reader.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
-<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
+<li><p><strong>num_first_segment_words</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Size of the first segment to allocate (in words ie. 8 byte increments)</p></li>
+<li><p><strong>allocate_seg_callable</strong> (<em>Callable</em><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>, </em><em>Buffer</em><em>]</em>) – A python callable object that takes the minimum number of 8-byte</p></li>
 </ul>
 </dd>
 </dl>
@@ -1273,7 +1297,7 @@ strategies including shared memory.</p>
 <p>Don’t use this method unless you know what you’re doing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The field name in the struct</p>
+<dd class="field-odd"><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The field name in the struct</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#capnp._DynamicOrphan" title="capnp._DynamicOrphan"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicOrphan</span></code></a></p>
@@ -1290,8 +1314,22 @@ strategies including shared memory.</p>
 <dt class="sig sig-object py" id="capnp._DynamicStructBuilder.get_data_as_view">
 <span class="sig-name descname"><span class="pre">get_data_as_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capnp._DynamicStructBuilder.get_data_as_view" title="Link to this definition">¶</a></dt>
 <dd><p>Efficiently get a writable memoryview for a DATA field without copying.</p>
-<p>This allows in-place modification of the underlying buffer:
-msg.get_data_as_view(‘myField’)[0] = 0xFF</p>
+<p>This allows in-place modification of the underlying buffer:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">msg</span><span class="o">.</span><span class="n">get_data_as_view</span><span class="p">(</span><span class="s1">'myField'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mh">0xFF</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The returned memoryview <em>borrows</em> mutable memory owned by this message builder. It is
+valid while the memoryview (and any object derived from it) is alive; an internal
+exporter pins this builder for that duration. Do NOT mutate, re-set, reset, or reuse the
+builder while a view is outstanding – including calls that may allocate (e.g. getting
+an unset pointer/struct/list field), since those can relocate or stale the borrowed
+memory. Sharing a view across threads or <code class="docutils literal notranslate"><span class="pre">await</span></code> points while the builder may change
+is a data race.</p>
+</div>
+<p>An unset/empty DATA field yields a valid but zero-length view (writes are no-ops); to write
+into the field, initialize it to the desired size first.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1302,8 +1340,8 @@ msg.get_data_as_view(‘myField’)[0] = 0xFF</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The field name to initialize</p></li>
-<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)"><em>int</em></a>) – The size of the list to initiialize. This should be None for struct/union initialization.</p></li>
+<li><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The field name to initialize</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – The size of the list to initiialize. This should be None for struct/union initialization.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -1332,7 +1370,7 @@ orphan structs into your message.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><em>str</em></a>) – The field name to initialize</p>
+<dd class="field-odd"><p><strong>field</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The field name to initialize</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#capnp._DynamicResizableListBuilder" title="capnp._DynamicResizableListBuilder"><code class="xref py py-class docutils literal notranslate"><span class="pre">_DynamicResizableListBuilder</span></code></a></p>
@@ -1362,7 +1400,7 @@ orphan structs into your message.</p>
 <p>This is inefficient; it makes several copies.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#bytes" title="(in Python v3.14)">bytes</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)">bytes</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#capnp.KjException" title="capnp.KjException"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KjException</span></code></a> if this isn’t the message’s root struct.</p>
@@ -1381,14 +1419,41 @@ orphan structs into your message.</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="capnp._DynamicStructBuilder.to_segment_views">
+<span class="sig-name descname"><span class="pre">to_segment_views</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capnp._DynamicStructBuilder.to_segment_views" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the struct’s containing message as zero-copy, read-only segment views.</p>
+<p>The returned object is a sequence of read-only buffer-protocol views, one per output
+segment. Each view borrows memory owned by the message builder; the segment pointers and
+sizes are captured eagerly at call time (a snapshot).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The views (and any buffer exported from them, e.g. by <code class="docutils literal notranslate"><span class="pre">memoryview()</span></code> or by a
+consumer that holds them) keep the builder pinned and remain valid only while no
+mutation happens. Do NOT mutate, re-set, reset, or reuse the builder while any view or
+exported buffer is still alive – this includes calls that may allocate (e.g. getting
+an unset pointer/struct/list field). Mutating after the snapshot can grow/relocate
+segments, leaving the views pointing at stale or truncated data. Sharing the views
+across threads or <code class="docutils literal notranslate"><span class="pre">await</span></code> points while the builder may change is a data race.</p>
+<p>Lifetime is enforced only by buffer-protocol reference counting (memory is not freed
+while a view is held); correctness of the <em>contents</em> is the caller’s responsibility.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sequence</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="capnp._DynamicStructBuilder.to_segments">
 <span class="sig-name descname"><span class="pre">to_segments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#capnp._DynamicStructBuilder.to_segments" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the struct’s containing message as a Python list of Python bytes objects.</p>
-<p>This avoids making copies.</p>
+<p>This copies each output segment into a Python-owned bytes object. Use
+to_segment_views() for zero-copy, read-only borrowed segment views.</p>
 <p>NB: This is not currently supported on PyPy.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.14)">list</a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1481,12 +1546,12 @@ the message’s root struct.</p>
 <p>You will use this class to handle arena allocation of the Cap’n Proto
 messages. You also use this object when you’re done assigning to Cap’n
 Proto objects, and wish to serialize them:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="n">message</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">_MallocMessageBuilder</span><span class="p">()</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">init_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
-<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;alice&#39;</span>
+<span class="n">person</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'alice'</span>
 <span class="o">...</span>
-<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;out.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'out.txt'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span>
 <span class="n">_write_message_to_fd</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">fileno</span><span class="p">(),</span> <span class="n">message</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1496,7 +1561,7 @@ Proto objects, and wish to serialize them:</p>
 <dd><p>A method for instantiating Cap’n Proto structs, from an already pre-written buffer</p>
 <p>Don’t use this method unless you know what you’re doing. You probably
 want to use init_root instead:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">init_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 <span class="o">...</span>
@@ -1542,7 +1607,7 @@ want to use init_root instead:</p>
 <dd><p>A method for instantiating Cap’n Proto structs</p>
 <p>You will need to pass in a schema to specify which struct to
 instantiate. Schemas are available in a loaded Cap’n Proto module:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="o">...</span>
 <span class="n">person</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="n">init_root</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 </pre></div>
@@ -1566,7 +1631,7 @@ instantiate. Schemas are available in a loaded Cap’n Proto module:</p>
 <dd><p>A method for instantiating Cap’n Proto orphans</p>
 <p>Don’t use this method unless you know what you’re doing.
 Orphans are useful for dynamically allocating objects for an unknown sized list, ie:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;addressbook.capnp&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">addressbook</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'addressbook.capnp'</span><span class="p">)</span>
 <span class="n">m</span> <span class="o">=</span> <span class="n">capnp</span><span class="o">.</span><span class="n">_MallocMessageBuilder</span><span class="p">()</span>
 <span class="n">alice</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">new_orphan</span><span class="p">(</span><span class="n">addressbook</span><span class="o">.</span><span class="n">Person</span><span class="p">)</span>
 </pre></div>
@@ -1763,13 +1828,13 @@ Orphans are useful for dynamically allocating objects for an unknown sized list,
         <li class="right" >
           <a href="quickstart.html" title="Quickstart"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.2.4 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">capnp 2.3.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
     &#169; Copyright 2013-2019 (Jason Paryani), 2019-2020 (Jacob Alexander).
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>
