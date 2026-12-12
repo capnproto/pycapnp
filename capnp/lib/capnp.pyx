@@ -3799,6 +3799,9 @@ cdef class SchemaParser:
     cpdef _parse_disk_file(self, displayName, diskPath, imports):
         cdef _StringArrayPtr importArray
 
+        # Retain the encoded paths in importArray.parent for the lifetime of the StringPtrs.
+        imports = [_os.fsencode(path) for path in imports]
+
         if self._last_import_array and self._last_import_array.parent == imports:
             importArray = self._last_import_array
         else:
