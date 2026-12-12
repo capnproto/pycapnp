@@ -1,10 +1,23 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      exotic:
+        description: "Run exotic arch builds (ppc64le, s390x)"
+        type: boolean
+        default: true
+      exotic_only:
+        description: "Run only exotic arch builds (skip standard wheels, sdist, lint)"
+        type: boolean
+        default: false
 
 jobs:
   build_wheels:
     name: Build wheels on ${{ matrix.os }} ${{ matrix.arch }}
+    if: github.event_name != 'workflow_dispatch' || !inputs.exotic_only
     runs-on: ${{ matrix.os }}
     strategy:
       max-parallel: 99
@@ -62,7 +75,7 @@ jobs:
   # on release tags rather than every push/PR.
   build_wheels_exotic:
     name: Build wheels (exotic) ${{ matrix.arch }}
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.exotic)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -91,6 +104,7 @@ jobs:
 
   build_sdist:
     name: Build source distribution
+    if: github.event_name != 'workflow_dispatch' || !inputs.exotic_only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -105,6 +119,7 @@ jobs:
 
   lint:
     name: Lint and format with ruff
+    if: github.event_name != 'workflow_dispatch' || !inputs.exotic_only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
