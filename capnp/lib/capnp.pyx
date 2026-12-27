@@ -823,6 +823,7 @@ cdef _setBaseStringField(DynamicStruct_Builder thisptr, _StructSchemaField field
 
 cdef _setDynamicField(_DynamicSetterClasses thisptr, field, value, parent):
     cdef C_DynamicValue.Reader temp
+    cdef capnp.SchemaType element_type
     value_type = type(value)
 
     if value_type is int or value_type is long:
@@ -830,6 +831,12 @@ cdef _setDynamicField(_DynamicSetterClasses thisptr, field, value, parent):
             temp = C_DynamicValue.Reader(<long long>value)
         else:
             temp = C_DynamicValue.Reader(<unsigned long long>value)
+        if _DynamicSetterClasses is not DynamicStruct_Builder:
+            # Unlike struct fields, the C++ list setter does not accept integer
+            # ordinals for enums. Use the same checked uint16 conversion.
+            element_type = thisptr.getSchema().getElementType()
+            if element_type.isEnum():
+                temp = C_DynamicValue.Reader(capnp.DynamicEnum(element_type.asEnum(), temp.asUint16()))
         thisptr.set(field, temp)
     elif value_type is float:
         temp = C_DynamicValue.Reader(<double>value)

@@ -334,6 +334,8 @@ cdef extern from "capnp/dynamic.h" namespace " ::capnp":
 
 cdef extern from "capnp/dynamic.h" namespace " ::capnp":
     cdef cppclass DynamicEnum nogil:
+        DynamicEnum()
+        DynamicEnum(EnumSchema, uint16_t)
         uint16_t getRaw()
         Maybe[EnumSchema.Enumerant] getEnumerant()
 
@@ -350,6 +352,7 @@ cdef extern from "capnp/dynamic.h" namespace " ::capnp":
             DynamicValueForward.Builder init(uint index, uint size) except +reraise_kj_exception
             void adopt(uint, DynamicOrphan) except +reraise_kj_exception
             DynamicOrphan disown(uint)
+            ListSchema getSchema()
             StructSchema getStructElementType'getSchema().getStructElementType'()
             DynamicList.Reader asReader() except +reraise_kj_exception
 
@@ -406,6 +409,7 @@ cdef extern from "capnp/dynamic.h" namespace " ::capnp":
             Type getType()
             int64_t asInt"as<int64_t>"()
             uint64_t asUint"as<uint64_t>"()
+            uint16_t asUint16"as<uint16_t>"() except +reraise_kj_exception
             bint asBool"as<bool>"()
             double asDouble"as<double>"()
             StringPtr asText"as< ::capnp::Text>"()
