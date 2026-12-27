@@ -133,6 +133,13 @@ Enums are treated like strings, and you assign to them like they were a Text fie
 
     alicePhone.type = 'mobile'
 
+You can also assign an enum constant, which is exposed as its numeric
+ordinal in Python::
+
+    alicePhone.type = addressbook.Person.PhoneNumber.Type.mobile
+
+Both forms work for enum fields and elements of lists of enums.
+
 If you assign an invalid value to one, you will get a ValueError::
 
     alicePhone.type = 'foo'

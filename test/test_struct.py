@@ -109,6 +109,48 @@ def test_enum(addressbook):
     assert phones[0].type == phones[1].type
 
 
+def test_enum_list_numeric_values(all_types):
+    msg = all_types.TestAllTypes.new_message()
+    enum = all_types.TestEnum
+
+    values = msg.init("enumList", 3)
+    values[0] = enum.bar
+    values[1] = "qux"
+    msg.enumField = enum.garply
+    values[2] = enum.garply
+    assert [value.raw for value in values] == [enum.bar, enum.qux, enum.garply]
+    assert [str(value) for value in values] == ["bar", "qux", "garply"]
+
+
+@pytest.mark.parametrize("container", [list, tuple])
+def test_enum_list_numeric_values_from_sequence(all_types, container):
+    enum = all_types.TestEnum
+    msg = all_types.TestAllTypes.new_message(enumList=container([enum.bar, enum.quux]))
+    with all_types.TestAllTypes.from_bytes(msg.to_bytes()) as reader:
+        assert [str(value) for value in reader.enumList] == ["bar", "quux"]
+
+
+def test_enum_list_unknown_ordinal(all_types):
+    msg = all_types.TestAllTypes.new_message()
+    msg.enumField = 65535
+    msg.init("enumList", 1)[0] = 65535
+
+    assert msg.enumList[0].raw == msg.enumField.raw == 65535
+
+
+@pytest.mark.parametrize("value", [-1, 65536])
+def test_enum_list_rejects_out_of_range_ordinal(all_types, value):
+    msg = all_types.TestAllTypes.new_message()
+    values = msg.init("enumList", 1)
+    values[0] = "bar"
+
+    with pytest.raises(KjException):
+        msg.enumField = value
+    with pytest.raises(KjException):
+        values[0] = value
+    assert values[0] == "bar"
+
+
 def test_builder_set(addressbook):
     person = addressbook.Person.new_message()
 
