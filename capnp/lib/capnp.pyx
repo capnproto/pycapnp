@@ -2732,12 +2732,15 @@ cdef class _AsyncIoStream:
             self.close_called = True
         elif self.protocol.transport is not None and hasattr(self.protocol.transport, "close"):
             self.protocol.transport.close()
-            # Call connection_lost immediately, instead of waiting for the transport to do it.
-            # TODO: This might be a questionable thing to do...
-            self.protocol.connection_lost("Stream is closing")
+            # Reject pending KJ operations immediately; only the actual
+            # transport connection_lost callback signals wait_closed.
+            self.protocol._disconnect("Stream is closing")
 
     async def wait_closed(self):
-        return await self.protocol.closed_future
+        """Wait until asyncio has notified us that the transport is closed."""
+        exc = await asyncio.shield(self.protocol.closed_future)
+        if exc is not None:
+            raise exc
 
     @staticmethod
     async def create_connection(host = None, port = None, **kwargs):
@@ -2816,6 +2819,7 @@ cdef class _PyAsyncIoStreamProtocol(DummyBaseClass, asyncio.BufferedProtocol):
     cdef object _task
 
     cdef public object transport
+    cdef public object closed_future
     cdef object connected_callback
     cdef object callback_arg
 
@@ -2851,6 +2855,7 @@ cdef class _PyAsyncIoStreamProtocol(DummyBaseClass, asyncio.BufferedProtocol):
     def __init__(self, connected_callback = None, callback_arg = None):
         self.connected_callback = connected_callback
         self.callback_arg = callback_arg
+        self.closed_future = asyncio.get_running_loop().create_future()
 
     def connection_made(self, transport):
         self.transport = transport
@@ -2886,6 +2891,15 @@ cdef class _PyAsyncIoStreamProtocol(DummyBaseClass, asyncio.BufferedProtocol):
             self.callback_arg = None
 
     def connection_lost(self, exc):
+        try:
+            self._disconnect(exc)
+        finally:
+            if not self.closed_future.done():
+                # Store the actual exception as a value so an unused future
+                # never produces an unhandled-exception warning.
+                self.closed_future.set_result(exc)
+
+    def _disconnect(self, exc):
         if self.read_fulfiller != NULL:
             capnp.rejectDisconnected[size_t](deref(self.read_fulfiller), StringPtr(str(exc)))
             self.read_buffer = NULL
