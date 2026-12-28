@@ -447,7 +447,7 @@ cdef extern from "capnp/schema-parser.h" namespace " ::capnp":
         ParsedSchema getNested(char * name) except +reraise_kj_exception
     cdef cppclass SchemaParser nogil:
         SchemaParser()
-        ParsedSchema parseDiskFile(char * displayName, char * diskPath, ArrayPtr[StringPtr] importPath)
+        ParsedSchema parseDiskFile(char * displayName, char * diskPath, ArrayPtr[StringPtr] importPath) except +reraise_kj_exception
 
 cdef extern from "capnp/orphan.h" namespace " ::capnp":
     cdef cppclass DynamicOrphan" ::capnp::Orphan< ::capnp::DynamicValue>" nogil:
